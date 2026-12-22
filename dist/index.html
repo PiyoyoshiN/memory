@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法学を学ぶ｜記述練習 第1回〜第13回</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1c2247;--purple:#5343c8;--muted:#626883;--line:#dce0f2}
+body{margin:0;background:#f3f5ff;color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+header{background:white;border-bottom:1px solid #e3e5f4}
+.bar,main{margin:auto;width:min(720px,92%)}
+.bar,.row,button,.logo,.modes,.kind,.controls{display:flex;align-items:center}
+.bar,.row{justify-content:space-between}
+.bar{height:70px}
+.logo{font-size:19px;font-weight:800;gap:10px;letter-spacing:.04em}
+.meta,small,.sub{font-size:14px;color:var(--muted)}
+h1{font-size:clamp(24px,5.6vw,33px);margin:0;letter-spacing:.02em;line-height:1.42}
+.hero{padding:28px 4px 21px}
+.art{width:155px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:none;border:0;font-weight:650;justify-content:center;cursor:pointer;min-height:44px;border-radius:12px;gap:7px}
+button:focus-visible,summary:focus-visible{outline:3px solid #9483ff;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+.panel{background:white;border:1px solid #e0e3f4;box-shadow:0 10px 32px #31358a0a;border-radius:23px;padding:30px 36px;margin-bottom:16px}
+.kind{color:var(--purple);font-weight:750;gap:12px}
+.kind strong{font:700 20px/1.5 ui-rounded,system-ui}
+.kind small{font-weight:500}
+.tag{font-size:13px;color:#b83248;background:#fff0f1;border-radius:6px;padding:2px 8px;display:inline-flex;align-items:center;gap:5px}
+.track{display:flex;gap:5px;margin-top:13px}
+.track i{background:#e9ebf5;flex:1;height:5px;border-radius:8px}
+.track .on{background:var(--purple)}.track .ok{background:#239881}.track .miss{background:#e37564}
+h2{margin:26px 0 24px;font-size:clamp(19px,3vw,23px);line-height:1.75;letter-spacing:.012em;overflow-wrap:anywhere}
+label{font-size:15px;font-weight:700}
+input,textarea{width:100%;background:#fafbff;margin:8px 0 0;border:1.5px solid #c9cfe7;border-radius:12px;padding:14px;font-size:17px;outline:none;display:block}
+textarea{resize:vertical;min-height:124px}
+input:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px #5343c811}
+::placeholder{color:#8185a1}
+.hint{color:var(--purple);font-size:14px;min-height:34px;padding:0 2px}
+.controls{gap:12px;margin-top:24px}
+.primary,.secondary{min-height:53px;padding:8px 12px}
+.primary{color:white;background:var(--purple);flex:1}
+.primary:hover:enabled{background:#4435b6}
+.secondary{border:1px solid var(--line);color:#4b5376;min-width:31%}
+.secondary:hover{background:#f4f5ff}
+.tip{margin:9px 0;color:#695421;background:#fff7df;padding:9px 13px;border-radius:9px;font-size:15px}
+.below{color:var(--muted);font-size:14px;padding:0 6px 32px}
+.below button{font-size:14px;color:var(--muted);padding:0}
+.box{background:#f3f4ff;border-radius:14px;padding:15px 18px;margin-top:16px;overflow-wrap:anywhere}
+.box b{color:var(--purple);display:block;font-size:14px}
+.answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.good{color:#087662}.bad{color:#b83a37}
+.score{font-size:38px;font-weight:bold;color:var(--purple)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:650}details p{margin:8px 0 0}
+dialog{border:0;padding:25px;border-radius:20px;color:var(--ink);width:min(380px,90%)}dialog::backdrop{background:#171c4750}
+[hidden]{display:none!important}
+@media(max-width:540px){.bar{height:59px}.logo{font-size:17px;gap:7px}.art{width:104px}.hero{padding:20px 0 14px}.panel{padding:20px 18px;border-radius:19px;margin-bottom:7px}.modes{margin-bottom:14px}.meta,.sub,.below,.below button{font-size:13px}h2{margin:21px 0 16px}.controls{gap:8px;margin-top:18px}.primary,.secondary{padding:8px 10px;font-size:15px}.modes button{font-size:15px}.kind{gap:7px}.below{padding:0 1px 20px}}
+@media(max-width:360px){.art{width:75px}.meta{font-size:12px}.controls{flex-wrap:wrap}.controls button{min-width:42%}}
+
+.examples{margin:12px 0 2px;padding:10px 0}
+.examples summary{color:var(--purple);font-size:15px}
+.points{padding-left:1.4em;margin:6px 0}
+.grade button{flex:1;min-width:0}
+.box b:not(:first-child){margin-top:12px}
+.grade .partial{background:#fff5d7;color:#765217;border:1px solid #eddcb0}
+.track .partial{background:#e2ad34}
+@media(max-width:430px){.grade button{font-size:14px;padding:8px 1px}}
+
+#panel.catalog{padding:26px 30px 30px}
+.catalog h2{font-size:18px;line-height:1.5;margin:0}
+.catalog .row{margin-bottom:15px}
+.catalog .row small{font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.grid button,.choices button{border:1px solid var(--line);background:#fafbff;flex-direction:column;min-height:80px;gap:2px;line-height:1.6;white-space:nowrap;padding:4px}
+.grid button{font-size:17px}
+.catalog button small{font-size:13px;font-weight:500}
+.catalog button.ready{background:var(--purple);border-color:var(--purple);color:white;box-shadow:0 3px 7px #5141bb21}
+.ready small{color:white}
+.catalog button:hover{border-color:var(--purple)}
+#later{border-top:1px solid var(--line);padding-top:20px;margin:24px 0 6px}
+.choices{display:grid;grid-template-columns:1fr 1.35fr 1.35fr;gap:12px;align-items:center;padding-top:10px}
+.choices button{flex-direction:row;gap:14px;min-height:54px}
+.choices button.essay:not(.ready){background:#f2efff;color:#49369d;border-color:#e2dcfc}
+.choices strong{padding-left:5px;font-size:17px}
+.count{display:flex;justify-content:flex-end;color:var(--muted);font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
+.essayField{min-height:300px;line-height:1.9}
+.box,h2{white-space:pre-line}
+#caption{margin-top:4px}
+.blank h2{margin:0 0 16px}
+.blank .sub{margin:0 0 18px}
+.blank .row button{min-height:40px}
+@media(max-width:540px){
+#panel.catalog{padding:19px 14px 22px}
+.grid{gap:6px}
+.grid button{font-size:15px;min-height:67px;padding:2px;border-radius:10px}
+.catalog h2{font-size:16px}.catalog button small{font-size:12px}
+.choices{grid-template-columns:0.7fr 1.15fr 1.15fr;gap:7px;padding-top:8px}
+.choices strong{font-size:15px;padding:0}
+.choices button{gap:0;flex-direction:column;font-size:14px;min-height:56px}
+#later{padding-top:16px;margin:18px 0 3px}
+#heading{font-size:clamp(20px,5.8vw,25px)}
+}
+@media(max-width:365px){#panel.catalog{padding:14px 9px}.grid{gap:4px}.grid button{font-size:14px}.choices{grid-template-columns:0.8fr 1fr 1fr}.choices strong{font-size:14px}.art{width:70px}}
+
+.modes{background:#e5e8f9;padding:5px;border-radius:15px;margin-bottom:18px}
+.modes button{flex:1;color:#565c7b}
+.modes button[aria-pressed=true]{color:var(--purple);background:white;box-shadow:0 1px 6px #212c6c16}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pack{min-height:95px;background:#fafbff;border:1px solid var(--line);text-align:left;justify-content:flex-start;gap:14px;padding:12px 18px;border-radius:14px}
+.pack strong,.pack small{display:block}
+.pack strong{font-size:18px}
+.pack svg{width:37px;flex:none}
+.pack.wide{width:100%;min-height:83px;background:#f5f2ff;border-color:#e1daff}
+.pack.wide.ready{background:var(--purple);border-color:var(--purple)}
+#panel .break{border-top:1px solid var(--line);padding-top:18px;margin:20px 0 12px}
+.slotLink{border:1px solid var(--line);background:#fafbff;padding:12px;width:100%;margin-top:8px;justify-content:space-between}
+#panel{overflow-wrap:anywhere}
+@media(max-width:540px){
+.packs{gap:9px}
+.pack{gap:9px;padding:10px;min-height:84px}
+.pack strong{font-size:16px}
+.pack svg{width:27px}
+.pack.wide{min-height:72px}
+.modes{margin-bottom:12px}
+}
+@media(max-width:370px){.pack{padding:7px;gap:5px}.pack strong{font-size:14px}.pack svg{width:22px}}
+</style>
+<header><div class="bar"><div class="logo"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#5343c8"/><g stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none"><path d="M18 7v21m-6 0h12M8 12l10-2 10 2M9 12l-4 9h8zm18 0-4 9h8z"/><path d="M5 21q4 6 8 0m10 0q4 6 8 0" fill="white"/></g></svg>法学を学ぶ</div><span id="range" class="meta">第1回〜第13回</span><button id="home" class="hint" hidden><svg aria-hidden="true" width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="6" height="6" rx="1"/><rect x="11" y="1" width="6" height="6" rx="1"/><rect x="1" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/></svg>問題一覧</button></div></header>
+<main>
+<div class="row hero"><div><h1 id="heading">記述トレーニング</h1><div class="sub" id="caption">用語説明 23問　／　本記述 3問</div></div>
+<svg class="art" viewBox="0 0 170 98" aria-hidden="true" fill="none" stroke="#292457" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<ellipse cx="87" cy="82" rx="69" ry="9" fill="#dce0fa" stroke="none"/>
+<path d="M17 42 102 20l42 18v28L64 89 17 68q-8-12 0-26" fill="#6152d2"/>
+<path d="m66 67 76-22v16L66 83q-8-5 0-16" fill="white"/>
+<path d="m73 72 65-19m-35 15 35-10" stroke="#c8c9ec" stroke-width="1.4"/>
+<path d="m17 42 82-23 46 20-82 24z" fill="#877bea"/>
+<path d="m30 39 46 20M23 53l27 12M23 59l27 12" stroke="#f8de86"/>
+<path d="m85 68 12-3 1 22-6-4-6 7z" fill="#ff8472"/>
+<path d="m76 47 11-18 43-25q7-1 9 8L96 38z" fill="#ffcc68"/>
+<path d="m76 47 11-18 9 9z" fill="#fff6d5"/><path d="m76 47 5-8 4 4z" fill="#28234d"/><path d="m122 9 9 8 8-5q-2-9-9-8z" fill="#ff8472"/>
+<path d="m92 32 32-18"/>
+<path d="M38 9q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11Z" fill="#ffce68"/><path d="M154 20v11m-5-6h10M7 27v7m-4-4h8" stroke="#7261de"/>
+</svg></div>
+<nav class="modes" id="modes" aria-label="問題の選び方"><button id="byGroup">まとめて練習</button><button id="byLesson">各回から選ぶ</button></nav>
+<section class="panel" id="panel" aria-live="polite"></section>
+<div class="row below" id="below" hidden><span id="status"></span><button id="reset"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>最初から</button></div>
+</main>
+<dialog id="confirm"><b>回答を消して、最初からやり直しますか？</b><form method="dialog" class="controls"><button class="secondary" value="no">戻る</button><button class="primary" value="yes">やり直す</button></form></dialog>
+
+<script>const questionSets=[];</script>
+<script src="questions/terms-01-03.js"></script>
+<script src="questions/terms-04-06.js"></script>
+<script src="questions/terms-07-09.js"></script>
+<script src="questions/terms-10-13.js"></script>
+<script src="questions/essays-11-13.js"></script>
+<script src="app.js"></script>
+</html>
