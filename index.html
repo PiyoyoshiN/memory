@@ -105,7 +105,19 @@ dialog{border:0;padding:25px;border-radius:20px;color:var(--ink);width:min(380px
 
 .modes{background:#e5e8f9;padding:5px;border-radius:15px;margin-bottom:18px}
 .modes button{flex:1;color:#565c7b}
-.modes button[aria-pressed=true]{color:var(--purple);background:white;box-shadow:0 1px 6px #212c6c16}
+.modes button{min-height:60px;line-height:1.45}
+#byGroup{color:white;background:var(--purple);box-shadow:0 1px 6px #212c6c16}
+#byGroup:hover{background:#4636b3}
+#allCount{display:block;color:#f2efff;font-weight:500;font-size:13px}
+#byLesson:hover{background:#ffffff99}
+.pack:disabled{opacity:1;color:#626883}
+.catalog .pack:disabled:hover{border-color:var(--line)}
+.pack:disabled svg{opacity:.72}
+.pack.essay:disabled{background:#f7f4ff}
+.pack small{font-variant-numeric:tabular-nums;white-space:nowrap}
+.grid button small{white-space:normal}
+@media(max-width:540px){.grid button small{max-width:48px;line-height:1.35}.pack small{font-size:12px}.modes button{padding:2px;gap:3px}}
+@media(max-width:355px){.modes button{font-size:14px}.pack svg{display:none}.pack{justify-content:center}}
 .packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pack{min-height:95px;background:#fafbff;border:1px solid var(--line);text-align:left;justify-content:flex-start;gap:14px;padding:12px 18px;border-radius:14px}
 .pack strong,.pack small{display:block}
@@ -142,7 +154,7 @@ dialog{border:0;padding:25px;border-radius:20px;color:var(--ink);width:min(380px
 <path d="m92 32 32-18"/>
 <path d="M38 9q0 11 10 11-10 0-10 11 0-11-10-11 10 0 10-11Z" fill="#ffce68"/><path d="M154 20v11m-5-6h10M7 27v7m-4-4h8" stroke="#7261de"/>
 </svg></div>
-<nav class="modes" id="modes" aria-label="問題の選び方"><button id="byGroup">まとめて練習</button><button id="byLesson">各回から選ぶ</button></nav>
+<nav class="modes" id="modes" aria-label="問題の選び方"><button id="byGroup"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2Q3 1 4 1.5L14 7.4Q15 8 14 8.6L4 14.5Q3 15 3 14Z" fill="currentColor"/></svg><span>まとめて練習<small id="allCount"></small></span></button><button id="byLesson">各回から選ぶ</button></nav>
 <section class="panel" id="panel" aria-live="polite"></section>
 <div class="row below" id="below" hidden><span id="status"></span><button id="reset"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>最初から</button></div>
 </main>
@@ -154,5 +166,5 @@ dialog{border:0;padding:25px;border-radius:20px;color:var(--ink);width:min(380px
 <script src="questions/terms-07-09.js"></script>
 <script src="questions/terms-10-13.js"></script>
 <script src="questions/essays-11-13.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=5"></script>
 </html>
